@@ -102,9 +102,9 @@ ZipFile.prototype.table = (() => {
 const manifestXml = `<?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
   <Metadata>
-    <Identity Id="aj-theme" Version="1.0.0" Publisher="AmineJhilel" />
+    <Identity Id="aj-theme" Version="1.1.0" Publisher="AmineJhilel" />
     <DisplayName>AJ-Theme</DisplayName>
-    <Description>A premium dark Visual Studio Code theme by Amine Jhilel, featuring sophisticated cyberpunk aesthetics, balanced neon accents, and optimal contrast for developers.</Description>
+    <Description>A premium dark Visual Studio Code theme by Amine Jhilel, featuring sophisticated cyberpunk aesthetics, midnight OLED deep black mode, and optimal contrast for developers.</Description>
     <Icon>extension/images/icon.png</Icon>
     <Categories>Themes</Categories>
   </Metadata>
@@ -135,9 +135,10 @@ zip.addFile('extension/package.json', fs.readFileSync('package.json'));
 zip.addFile('extension/README.md', fs.readFileSync('README.md'));
 zip.addFile('extension/CHANGELOG.md', fs.readFileSync('CHANGELOG.md'));
 zip.addFile('extension/themes/aj-theme-color-theme.json', fs.readFileSync('themes/aj-theme-color-theme.json'));
+zip.addFile('extension/themes/aj-theme-dark.json', fs.readFileSync('themes/aj-theme-dark.json'));
 zip.addFile('extension/images/icon.png', fs.readFileSync('images/icon.png'));
 zip.addFile('extension/images/logo.png', fs.readFileSync('images/logo.png'));
 
 const vsixBuf = zip.toBuffer();
-fs.writeFileSync('aj-theme-1.0.0.vsix', vsixBuf);
-console.log('aj-theme-1.0.0.vsix created successfully! Size:', vsixBuf.length, 'bytes');
+fs.writeFileSync('aj-theme-1.1.0.vsix', vsixBuf);
+console.log('aj-theme-1.1.0.vsix created successfully! Size:', vsixBuf.length, 'bytes');

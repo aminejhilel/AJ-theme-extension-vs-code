@@ -5,21 +5,20 @@
 </p>
 
 <p align="center">
-  <b>AJ-Theme</b> is a premium dark Visual Studio Code theme created by <b>Jhilel Amine</b> (Full Stack Developer & UI/UX Designer).
+  <b>AJ-Theme</b> is a premium Visual Studio Code theme created by <b>Jhilel Amine</b> (Full Stack Developer & UI/UX Designer).
 </p>
 
 ---
 
-## 🌌 Overview
+## 🎨 Themes Included
 
-AJ-Theme blends a deep midnight navy background with refined neon accents to achieve optimal visual harmony and effortless readability during long coding sessions.
+AJ-Theme comes with two carefully crafted editions:
 
-- **Background**: Deep Midnight Navy (`#090B1A`)
-- **Keywords & Flow**: Neon Pink (`#FF3DA6`)
-- **Functions & Methods**: Electric Cyan (`#35E6FF`)
-- **Classes & Types**: Neon Amber (`#FFAA55`)
-- **Strings**: Emerald Neon (`#65F5B5`)
-- **Constants**: Synthwave Purple (`#9B6BFF`)
+### 1. 🌌 AJ-Theme — Cyberpunk
+The original Synthwave & Cyberpunk experience featuring a Deep Midnight Navy canvas (`#090B1A`) with balanced neon accents.
+
+### 2. 🖤 AJ-Theme — Dark (Midnight OLED)
+A deep, refined dark mode (`#04050A`) engineered for OLED screens and extended night-coding sessions. Features enhanced contrast, ultra-clean borders, and electric cyan / neon highlights that pop with minimal eye strain.
 
 ---
 
@@ -28,11 +27,11 @@ AJ-Theme blends a deep midnight navy background with refined neon accents to ach
 ### Option 1: Install from VSIX
 1. Open Extensions in VS Code (`Ctrl+Shift+X`).
 2. Click **...** at the top right of the extensions pane.
-3. Select **Install from VSIX...** and pick `aj-theme-1.0.0.vsix`.
+3. Select **Install from VSIX...** and pick `aj-theme-1.1.0.vsix`.
 
 ### Option 2: Command Line
 ```bash
-code --install-extension aj-theme-1.0.0.vsix
+code --install-extension aj-theme-1.1.0.vsix
 ```
 
 ---
@@ -41,7 +40,7 @@ code --install-extension aj-theme-1.0.0.vsix
 
 ```json
 {
-  "workbench.colorTheme": "AJ-Theme",
+  "workbench.colorTheme": "AJ-Theme — Dark (Midnight OLED)",
   "editor.cursorBlinking": "smooth",
   "editor.cursorSmoothCaretAnimation": "on",
   "editor.bracketPairColorization.enabled": true
@@ -51,5 +50,5 @@ code --install-extension aj-theme-1.0.0.vsix
 ---
 
 ## 📄 Author
-**Jhilel Amine** — Full Stack Developer & UI/UX Designer.
+**Jhilel Amine** — Full Stack Developer & UI/UX Designer.  
 Licensed under the MIT License.
