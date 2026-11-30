@@ -1,0 +1,47 @@
+{
+  "name": "aj-theme",
+  "displayName": "AJ-Theme",
+  "description": "A premium dark Visual Studio Code theme by Amine Jhilel, featuring sophisticated cyberpunk aesthetics, balanced neon accents, and optimal contrast for developers.",
+  "version": "1.0.0",
+  "publisher": "AmineJhilel",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "aj-theme",
+    "theme",
+    "color-theme",
+    "dark",
+    "cyberpunk",
+    "synthwave",
+    "neon",
+    "retrowave",
+    "purple",
+    "glow"
+  ],
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aminejhilel/AJ-theme-extension-vs-code"
+  },
+  "bugs": {
+    "url": "https://github.com/aminejhilel/AJ-theme-extension-vs-code/issues"
+  },
+  "homepage": "https://github.com/aminejhilel/AJ-theme-extension-vs-code#readme",
+  "author": {
+    "name": "Amine Jhilel"
+  },
+  "license": "MIT",
+  "contributes": {
+    "themes": [
+      {
+        "label": "AJ-Theme",
+        "uiTheme": "vs-dark",
+        "path": "./themes/aj-theme-color-theme.json"
+      }
+    ]
+  }
+}
