@@ -10,19 +10,19 @@
 
 ---
 
-## 🎨 Themes Included
+##  Themes Included
 
 AJ-Theme comes with two carefully crafted editions:
 
-### 1. 🌌 AJ-Theme — Cyberpunk
+### 1.  AJ-Theme — Cyberpunk
 The original Synthwave & Cyberpunk experience featuring a Deep Midnight Navy canvas (`#090B1A`) with balanced neon accents.
 
-### 2. 🖤 AJ-Theme — Dark (Midnight OLED)
+### 2.  AJ-Theme — Dark (Midnight OLED)
 A deep, refined dark mode (`#04050A`) engineered for OLED screens and extended night-coding sessions. Features enhanced contrast, ultra-clean borders, and electric cyan / neon highlights that pop with minimal eye strain.
 
 ---
 
-## 🚀 Installation
+##  Installation
 
 ### Option 1: Install from VSIX
 1. Open Extensions in VS Code (`Ctrl+Shift+X`).
@@ -36,7 +36,7 @@ code --install-extension aj-theme-1.1.0.vsix
 
 ---
 
-## 🎨 Recommended Settings
+##  Recommended Settings
 
 ```json
 {
