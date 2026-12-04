@@ -52,6 +52,6 @@ code --install-extension aj-theme-1.1.0.vsix
 
 ---
 
-## 📄 Author
+##  Author
 **Jhilel Amine** — Full Stack Developer & UI/UX Designer.  
 Licensed under the MIT License.
