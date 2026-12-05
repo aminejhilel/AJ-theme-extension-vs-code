@@ -20,7 +20,7 @@ The original Synthwave & Cyberpunk experience featuring a Deep Midnight Navy can
 ### 2.  AJ-Theme — Dark (Midnight OLED)
 A deep, refined dark mode (`#04050A`) engineered for OLED screens and extended night-coding sessions. Features enhanced contrast, ultra-clean borders, and electric cyan / neon highlights that pop with minimal eye strain.
 
----
+-----
 
 ##  Installation
 
