@@ -46,6 +46,7 @@ code --install-extension aj-theme-1.1.0.vsix
   "editor.bracketPairColorization.enabled": true
 }
 ```
+***
 <img width="520" height="343" alt="image" src="https://github.com/user-attachments/assets/aeea0512-85b4-4a51-b4e3-878c94f5d968" />
 
 
