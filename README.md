@@ -8,7 +8,7 @@
   <b>AJ-Theme</b> is a premium Visual Studio Code theme created by <b>Jhilel Amine</b> (Full Stack Developer & UI/UX Designer).
 </p>
 
-----
+---
 
 ##  Themes Included
 
