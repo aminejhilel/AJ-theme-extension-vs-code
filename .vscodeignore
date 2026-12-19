@@ -1,6 +1,10 @@
 .vscode/
+.github/
 samples/
 .git/
 .gitignore
 node_modules/
 *.vsix
+make-icon.js
+pack.js
+themes/aj-neon-color-theme.json

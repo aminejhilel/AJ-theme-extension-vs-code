@@ -99,14 +99,43 @@ ZipFile.prototype.table = (() => {
   return table;
 })();
 
+const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+const repoUrl = pkg.repository && pkg.repository.url ? pkg.repository.url : '';
+const engineVersion = pkg.engines && pkg.engines.vscode ? pkg.engines.vscode : '^1.70.0';
+const tags = Array.isArray(pkg.keywords) ? pkg.keywords.join(',') : '';
+
 const manifestXml = `<?xml version="1.0" encoding="utf-8"?>
-<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Id="aj-theme" Version="1.1.0" Publisher="AmineJhilel" />
-    <DisplayName>AJ-Theme</DisplayName>
-    <Description>A premium dark Visual Studio Code theme by Amine Jhilel, featuring sophisticated cyberpunk aesthetics, midnight OLED deep black mode, and optimal contrast for developers.</Description>
-    <Icon>extension/images/icon.png</Icon>
-    <Categories>Themes</Categories>
+    <Identity Language="en-US" Id="${escapeXml(pkg.name)}" Version="${escapeXml(pkg.version)}" Publisher="${escapeXml(pkg.publisher)}" />
+    <DisplayName>${escapeXml(pkg.displayName)}</DisplayName>
+    <Description xml:space="preserve">${escapeXml(pkg.description)}</Description>
+    <Tags>${escapeXml(tags)}</Tags>
+    <Categories>${escapeXml((pkg.categories || ['Themes']).join(','))}</Categories>
+    <GalleryFlags>Public</GalleryFlags>
+    <Properties>
+      <Property Id="Microsoft.VisualStudio.Code.Engine" Value="${escapeXml(engineVersion)}" />
+      <Property Id="Microsoft.VisualStudio.Code.ExtensionDependencies" Value="" />
+      <Property Id="Microsoft.VisualStudio.Code.ExtensionPack" Value="" />
+      <Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="ui,workspace,web" />
+      <Property Id="Microsoft.VisualStudio.Services.Links.Source" Value="${escapeXml(repoUrl)}" />
+      <Property Id="Microsoft.VisualStudio.Services.Links.Getstarted" Value="${escapeXml(repoUrl)}" />
+      <Property Id="Microsoft.VisualStudio.Services.Links.GitHub" Value="${escapeXml(repoUrl)}" />
+      <Property Id="Microsoft.VisualStudio.Services.Links.Support" Value="${escapeXml(pkg.bugs && pkg.bugs.url ? pkg.bugs.url : repoUrl)}" />
+      <Property Id="Microsoft.VisualStudio.Services.GitHubFlavoredMarkdown" Value="true" />
+    </Properties>
+    <License>extension/LICENSE</License>
+    <Icon>extension/${escapeXml(pkg.icon)}</Icon>
   </Metadata>
   <Installation>
     <InstallationTarget Id="Microsoft.VisualStudio.Code" />
@@ -115,30 +144,37 @@ const manifestXml = `<?xml version="1.0" encoding="utf-8"?>
   <Assets>
     <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true" />
-    <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/images/icon.png" Addressable="true" />
+    <Asset Type="Microsoft.VisualStudio.Services.Content.Changelog" Path="extension/CHANGELOG.md" Addressable="true" />
+    <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE" Addressable="true" />
+    <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/${escapeXml(pkg.icon)}" Addressable="true" />
   </Assets>
 </PackageManifest>`;
 
 const contentTypesXml = `<?xml version="1.0" encoding="utf-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="json" ContentType="application/json" />
-  <Default Extension="md" ContentType="text/markdown" />
-  <Default Extension="png" ContentType="image/png" />
-  <Default Extension="xml" ContentType="text/xml" />
-  <Default Extension="vsixmanifest" ContentType="text/xml" />
+  <Default Extension=".json" ContentType="application/json" />
+  <Default Extension=".js" ContentType="application/javascript" />
+  <Default Extension=".md" ContentType="text/markdown" />
+  <Default Extension=".png" ContentType="image/png" />
+  <Default Extension=".xml" ContentType="text/xml" />
+  <Default Extension=".vsixmanifest" ContentType="text/xml" />
+  <Default Extension="" ContentType="text/plain" />
 </Types>`;
 
 const zip = new ZipFile();
 zip.addFile('[Content_Types].xml', contentTypesXml);
 zip.addFile('extension.vsixmanifest', manifestXml);
 zip.addFile('extension/package.json', fs.readFileSync('package.json'));
+zip.addFile('extension/extension.js', fs.readFileSync('extension.js'));
 zip.addFile('extension/README.md', fs.readFileSync('README.md'));
 zip.addFile('extension/CHANGELOG.md', fs.readFileSync('CHANGELOG.md'));
+zip.addFile('extension/LICENSE', fs.readFileSync('LICENSE'));
 zip.addFile('extension/themes/aj-theme-color-theme.json', fs.readFileSync('themes/aj-theme-color-theme.json'));
 zip.addFile('extension/themes/aj-theme-dark.json', fs.readFileSync('themes/aj-theme-dark.json'));
 zip.addFile('extension/images/icon.png', fs.readFileSync('images/icon.png'));
 zip.addFile('extension/images/logo.png', fs.readFileSync('images/logo.png'));
 
+const outName = `${pkg.name}-${pkg.version}.vsix`;
 const vsixBuf = zip.toBuffer();
-fs.writeFileSync('aj-theme-1.1.0.vsix', vsixBuf);
-console.log('aj-theme-1.1.0.vsix created successfully! Size:', vsixBuf.length, 'bytes');
+fs.writeFileSync(outName, vsixBuf);
+console.log(`${outName} created successfully! Size: ${vsixBuf.length} bytes`);

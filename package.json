@@ -2,14 +2,19 @@
   "name": "aj-theme",
   "displayName": "AJ-Theme",
   "description": "A premium dark Visual Studio Code theme by Amine Jhilel, featuring sophisticated cyberpunk aesthetics, midnight OLED deep black mode, and optimal contrast for developers.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publisher": "AmineJhilel",
   "engines": {
-    "vscode": "^1.74.0"
+    "vscode": "^1.70.0"
   },
   "categories": [
     "Themes"
   ],
+  "galleryBanner": {
+    "color": "#090B1A",
+    "theme": "dark"
+  },
+  "qna": "marketplace",
   "keywords": [
     "aj-theme",
     "theme",
@@ -37,7 +42,24 @@
     "name": "Amine Jhilel"
   },
   "license": "MIT",
+  "main": "./extension.js",
+  "browser": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "package": "node pack.js",
+    "package:vsce": "npx --yes @vscode/vsce package",
+    "publish:vsce": "npx --yes @vscode/vsce publish",
+    "publish:ovsx": "npx --yes ovsx publish"
+  },
   "contributes": {
+    "commands": [
+      {
+        "command": "aj-theme.rate",
+        "title": "AJ-Theme: Rate & Review Extension"
+      }
+    ],
     "themes": [
       {
         "label": "AJ-Theme — Cyberpunk",

@@ -1,6 +1,24 @@
 # Change Log
 
-All notable changes to the "aj-neon" extension will be documented in this file.
+All notable changes to the **AJ-Theme** extension are documented in this file.
+
+## [1.2.0] - 2026-12-19
+
+### Added
+- **In-Editor Rating & Review:** Added `AJ-Theme: Rate & Review Extension` command (`aj-theme.rate`) and a polite, one-time rating prompt with direct links to VS Code Marketplace, Open VSX, and GitHub.
+- **Universal Packaging & CI/CD:** Added GitHub Actions workflow (`.github/workflows/release.yml`) to validate themes, build `.vsix` packages via `@vscode/vsce`, attach `.vsix` to GitHub Releases, and support automated publishing to VS Code Marketplace and Open VSX.
+- **MIT `LICENSE` file** and `galleryBanner` metadata for Marketplace presentation.
+- **VS Code Web (`browser`) entry point** and broader engine compatibility (`^1.70.0`).
+
+### Improved
+- Updated `pack.js` to dynamically read `package.json`, include `extension.js` and `LICENSE`, and generate full VSIX manifest metadata.
+- Updated `README.md` with Marketplace/Open VSX/Rating badges, multi-PC installation options, and direct review links.
+
+## [1.1.0] - 2026-12-01
+
+### Added
+- Added **AJ-Theme — Dark (Midnight OLED)** edition (`#04050A`).
+- Rebranded extension to **AJ-Theme** (`AmineJhilel.aj-theme`).
 
 ## [1.0.0] - 2026-11-30
 
