@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   package-and-publish:
     runs-on: ubuntu-latest
@@ -21,8 +25,10 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Validate theme JSON files
+      - name: Validate scripts and theme JSON files
         run: |
+          node -c extension.js
+          node -c pack.js
           node -e "
             for (const f of ['package.json', 'themes/aj-theme-color-theme.json', 'themes/aj-theme-dark.json', 'themes/aj-theme-light.json']) {
               JSON.parse(require('fs').readFileSync(f, 'utf8'));
@@ -31,25 +37,41 @@ jobs:
           "
 
       - name: Package VSIX with vsce
-        run: npx --yes @vscode/vsce package
+        run: npm run package:vsce
 
       - name: Upload VSIX artifact
         uses: actions/upload-artifact@v4
         with:
           name: aj-theme-vsix
           path: '*.vsix'
+          if-no-files-found: error
 
       - name: Create GitHub Release on version tag
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: '*.vsix'
+          fail_on_unmatched_files: true
           generate_release_notes: true
 
       - name: Publish to VS Code Marketplace
-        if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && secrets.VSCE_PAT != ''
-        run: npx --yes @vscode/vsce publish -p "${{ secrets.VSCE_PAT }}"
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -z "$VSCE_PAT" ]; then
+            echo "VSCE_PAT secret is not configured; skipping VS Code Marketplace publish."
+            exit 0
+          fi
+          npx --yes @vscode/vsce publish -p "$VSCE_PAT"
 
       - name: Publish to Open VSX Registry
-        if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && secrets.OVSX_PAT != ''
-        run: npx --yes ovsx publish *.vsix -p "${{ secrets.OVSX_PAT }}"
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          if [ -z "$OVSX_PAT" ]; then
+            echo "OVSX_PAT secret is not configured; skipping Open VSX publish."
+            exit 0
+          fi
+          npx --yes ovsx publish *.vsix -p "$OVSX_PAT"
