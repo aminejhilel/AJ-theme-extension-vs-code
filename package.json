@@ -2,7 +2,7 @@
   "name": "aj-theme",
   "displayName": "AJ-Theme",
   "description": "A premium dark Visual Studio Code theme by Amine Jhilel, featuring sophisticated cyberpunk aesthetics, midnight OLED deep black mode, and optimal contrast for developers.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "publisher": "AmineJhilel",
   "engines": {
     "vscode": "^1.70.0"
@@ -20,6 +20,7 @@
     "theme",
     "color-theme",
     "dark",
+    "light",
     "black",
     "oled",
     "cyberpunk",
@@ -70,6 +71,11 @@
         "label": "AJ-Theme — Dark (Midnight OLED)",
         "uiTheme": "vs-dark",
         "path": "./themes/aj-theme-dark.json"
+      },
+      {
+        "label": "AJ-Theme — Light (Daylight Crisp)",
+        "uiTheme": "vs",
+        "path": "./themes/aj-theme-light.json"
       }
     ]
   }

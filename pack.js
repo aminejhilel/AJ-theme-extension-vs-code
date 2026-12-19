@@ -171,6 +171,7 @@ zip.addFile('extension/CHANGELOG.md', fs.readFileSync('CHANGELOG.md'));
 zip.addFile('extension/LICENSE', fs.readFileSync('LICENSE'));
 zip.addFile('extension/themes/aj-theme-color-theme.json', fs.readFileSync('themes/aj-theme-color-theme.json'));
 zip.addFile('extension/themes/aj-theme-dark.json', fs.readFileSync('themes/aj-theme-dark.json'));
+zip.addFile('extension/themes/aj-theme-light.json', fs.readFileSync('themes/aj-theme-light.json'));
 zip.addFile('extension/images/icon.png', fs.readFileSync('images/icon.png'));
 zip.addFile('extension/images/logo.png', fs.readFileSync('images/logo.png'));
 

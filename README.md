@@ -27,13 +27,16 @@
 
 ## Themes Included
 
-AJ-Theme comes with two carefully crafted editions:
+AJ-Theme comes with three carefully crafted editions:
 
 ### 1. AJ-Theme — Cyberpunk
 The original Synthwave & Cyberpunk experience featuring a Deep Midnight Navy canvas (`#090B1A`) with balanced neon accents.
 
 ### 2. AJ-Theme — Dark (Midnight OLED)
 A deep, refined dark mode (`#04050A`) engineered for OLED screens and extended night-coding sessions. Features enhanced contrast, ultra-clean borders, and electric cyan / neon highlights that pop with minimal eye strain.
+
+### 3. AJ-Theme — Light (Daylight Crisp)
+A clean, glare-free light mode (`#F8FAFC`) crafted for bright environments. Pairs cool alabaster surfaces and deep slate ink (`#0F172A`) with high-contrast cerulean, magenta-rose, emerald, and amber syntax highlights.
 
 ---
 
@@ -55,7 +58,7 @@ A deep, refined dark mode (`#04050A`) engineered for OLED screens and extended n
 
 ### Option 3: Command Line
 ```bash
-code --install-extension aj-theme-1.2.0.vsix
+code --install-extension aj-theme-1.3.0.vsix
 ```
 
 ---

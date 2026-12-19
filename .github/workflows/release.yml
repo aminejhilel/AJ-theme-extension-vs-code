@@ -24,7 +24,7 @@ jobs:
       - name: Validate theme JSON files
         run: |
           node -e "
-            for (const f of ['package.json', 'themes/aj-theme-color-theme.json', 'themes/aj-theme-dark.json']) {
+            for (const f of ['package.json', 'themes/aj-theme-color-theme.json', 'themes/aj-theme-dark.json', 'themes/aj-theme-light.json']) {
               JSON.parse(require('fs').readFileSync(f, 'utf8'));
               console.log('Validated:', f);
             }

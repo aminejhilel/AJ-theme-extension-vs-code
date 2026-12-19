@@ -2,6 +2,12 @@
 
 All notable changes to the **AJ-Theme** extension are documented in this file.
 
+## [1.3.0] - 2026-12-19
+
+### Added
+- **AJ-Theme — Light (Daylight Crisp):** Added a glare-free light mode (`#F8FAFC`) with high-contrast slate typography (`#0F172A`) and tuned cerulean, magenta-rose, emerald, violet, and amber syntax colors.
+- Registered Light theme (`uiTheme: "vs"`) in `package.json`, `pack.js`, and CI validation.
+
 ## [1.2.0] - 2026-12-19
 
 ### Added
