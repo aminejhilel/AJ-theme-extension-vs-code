@@ -1,11 +1,11 @@
-# AJ-Theme — VS Code Theme
+# AJ-Theme — VS Code Theme Suite
 
 <p align="center">
-  <img src="images/logo.png" alt="AJ-Theme Logo" width="220" />
+  <img src="images/logo.png" alt="AJ-Theme Logo" width="200" />
 </p>
 
 <p align="center">
-  <b>AJ-Theme</b> is a premium Visual Studio Code theme created by <b>Jhilel Amine</b> (Full Stack Developer & UI/UX Designer).
+  <b>AJ-Theme</b> is a handcrafted Visual Studio Code theme suite by <b>Jhilel Amine</b> (Full Stack Developer & UI/UX Designer) — built for crisp readability, balanced contrast, and zero eye strain day or night.
 </p>
 
 <p align="center">
@@ -25,40 +25,36 @@
 
 ---
 
-## Themes Included
+## Editions Included
 
-AJ-Theme comes with three carefully crafted editions:
+| Edition | Mode | Canvas | Best For |
+| :--- | :---: | :--- | :--- |
+| **AJ-Theme — Cyberpunk** | Dark | `#090B1A` Deep Midnight Navy | Classic synthwave & balanced neon accents |
+| **AJ-Theme — Dark (Midnight OLED)** | Dark | `#04050A` Pure OLED Black | Late-night coding & OLED displays |
+| **AJ-Theme — Light (Daylight Crisp)** | Light | `#F8FAFC` Cool Alabaster | Bright rooms, daytime work & zero glare |
 
-### 1. AJ-Theme — Cyberpunk
-The original Synthwave & Cyberpunk experience featuring a Deep Midnight Navy canvas (`#090B1A`) with balanced neon accents.
-
-### 2. AJ-Theme — Dark (Midnight OLED)
-A deep, refined dark mode (`#04050A`) engineered for OLED screens and extended night-coding sessions. Features enhanced contrast, ultra-clean borders, and electric cyan / neon highlights that pop with minimal eye strain.
-
-### 3. AJ-Theme — Light (Daylight Crisp)
-A clean, glare-free light mode (`#F8FAFC`) crafted for bright environments. Pairs cool alabaster surfaces and deep slate ink (`#0F172A`) with high-contrast cerulean, magenta-rose, emerald, and amber syntax highlights.
+### Key Highlights
+- **Full Workbench Styling:** Custom colors for Activity Bar, Side Bar, Tabs, Breadcrumbs, Terminal, Minimap, Command Center, Diff Editor, and Debug Toolbar.
+- **Semantic Highlighting:** Rich, consistent token + semantic colors across **TypeScript / JavaScript, React (JSX/TSX), Python, PHP / Laravel Blade, HTML / CSS, SQL, JSON, YAML, Markdown, and Shell**.
+- **Built-in Rating Command:** Run **`AJ-Theme: Rate & Review Extension`** from the Command Palette (`Ctrl+Shift+P`) anytime.
 
 ---
 
 ## Installation
 
-### Option 1: VS Code Marketplace (Recommended)
+### Option 1: VS Code Marketplace
 1. Open Extensions in VS Code (`Ctrl+Shift+X`).
-2. Search for **`AJ-Theme`** (Publisher: `AmineJhilel`).
-3. Click **Install**, or run in Quick Open (`Ctrl+P`):
-   ```
-   ext install AmineJhilel.aj-theme
-   ```
+2. Search for **`AJ-Theme`** (`AmineJhilel.aj-theme`).
+3. Click **Install**, then press `Ctrl+K Ctrl+T` and choose your preferred edition.
 
 ### Option 2: Install from `.vsix` (Any PC / Offline / Cursor / Windsurf)
 1. Download the latest `aj-theme-*.vsix` from [**GitHub Releases**](https://github.com/aminejhilel/AJ-theme-extension-vs-code/releases).
-2. Open Extensions in VS Code (`Ctrl+Shift+X`).
-3. Click **...** at the top right of the Extensions pane.
-4. Select **Install from VSIX...** and pick the downloaded `.vsix` file.
+2. Open Extensions (`Ctrl+Shift+X`) → **`...`** → **Install from VSIX...** → select the `.vsix` file.
+3. Reload VS Code if prompted, then pick your theme with `Ctrl+K Ctrl+T`.
 
 ### Option 3: Command Line
 ```bash
-code --install-extension aj-theme-1.3.0.vsix
+code --install-extension aj-theme-1.3.1.vsix --force
 ```
 
 ---
@@ -75,22 +71,24 @@ code --install-extension aj-theme-1.3.0.vsix
 ```
 
 <p align="center">
-  <img width="520" height="343" alt="AJ-Theme Preview" src="https://github.com/user-attachments/assets/aeea0512-85b4-4a51-b4e3-878c94f5d968" />
+  <img width="540" alt="AJ-Theme Preview" src="https://github.com/user-attachments/assets/aeea0512-85b4-4a51-b4e3-878c94f5d968" />
 </p>
 
 ---
 
-## Rate & Review
+## Rate & Review ⭐⭐⭐⭐⭐
 
-Enjoying **AJ-Theme**? Your rating and feedback help other developers discover it!
+Enjoying **AJ-Theme**? Leave a 5-star rating and help other developers discover it!
 
-- **VS Code Marketplace:** [Leave a 5-Star Rating & Review](https://marketplace.visualstudio.com/items?itemName=AmineJhilel.aj-theme&ssr=false#review-details)
-- **Open VSX Registry:** [Rate on Open VSX](https://open-vsx.org/extension/AmineJhilel/aj-theme)
-- **GitHub:** [Star the repository or open an issue](https://github.com/aminejhilel/AJ-theme-extension-vs-code)
-- **In VS Code:** Open the Command Palette (`Ctrl+Shift+P`) and run **`AJ-Theme: Rate & Review Extension`**.
+- ⭐⭐⭐⭐⭐ [**Rate on VS Code Marketplace**](https://marketplace.visualstudio.com/items?itemName=AmineJhilel.aj-theme&ssr=false#review-details)
+- 🌐 [**Rate on Open VSX Registry**](https://open-vsx.org/extension/AmineJhilel/aj-theme) *(Cursor, Windsurf, VSCodium)*
+- 🐙 [**Star or Give Feedback on GitHub**](https://github.com/aminejhilel/AJ-theme-extension-vs-code)
+- 💡 **In-Editor:** Open Command Palette (`Ctrl+Shift+P`) → **`AJ-Theme: Rate & Review Extension`**
+
+> **Note:** Official star ratings appear next to the extension title in VS Code once the extension is published to the Visual Studio Code Marketplace and receives its first review.
 
 ---
 
 ## Author
-**Jhilel Amine** — Full Stack Developer & UI/UX Designer.  
+**Jhilel Amine** — Full Stack Developer & UI/UX Designer  
 Licensed under the [MIT License](LICENSE).

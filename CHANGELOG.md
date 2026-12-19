@@ -2,6 +2,12 @@
 
 All notable changes to the **AJ-Theme** extension are documented in this file.
 
+## [1.3.1] - 2026-12-19
+
+### Improved
+- Updated extension description in `package.json` to showcase all three editions (Cyberpunk, Midnight OLED Dark, and Daylight Crisp Light).
+- Enhanced `README.md` extension details page with an editions comparison table, language support highlights, and prominent rating links.
+
 ## [1.3.0] - 2026-12-19
 
 ### Added
