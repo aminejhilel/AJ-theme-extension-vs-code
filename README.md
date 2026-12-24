@@ -1,4 +1,5 @@
 # AJ-Theme — VS Code Theme Suite
+---
 
 <p align="center">
   <img src="images/logo.png" alt="AJ-Theme Logo" width="200" />
